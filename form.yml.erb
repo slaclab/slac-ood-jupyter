@@ -99,7 +99,8 @@ attributes:
     widget: "select"
     label: "Run on cluster type"
     options:
-      - Interactive
+      # CLOSURE 2026-12: Interactive cluster-types disabled for the reduced-support
+      # closure (SLAC Cyber Security); restore "- Interactive" in the new year
       - Batch
   cluster_name:
     widget: "select"

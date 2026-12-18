@@ -237,7 +237,11 @@ function set_cluster_group_handler() {
   });
 
 
-  let cluster = $('#batch_connect_session_context_cluster option:selected').text();
+  // With a single cluster configured (e.g. only s3df_batch during the closure), OOD renders no
+  // cluster widget at all (it becomes a fixed attribute), so fall back to the cluster type.
+  let cluster = $('#batch_connect_session_context_cluster').length
+    ? $('#batch_connect_session_context_cluster option:selected').text()
+    : cluster_type.toLowerCase();
   let batch = cluster.includes("batch");
   console.log("cluster", cluster, "is batch?", batch);
   toggle_visibility_of_form_group( "#batch_connect_session_context_slurm_account", batch );
